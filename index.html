@@ -134,11 +134,6 @@
     </label>
 </div>
 
-        <!--<div class="section-heading">
-            <h2>Available Food</h2>
-            <span id="foodResultCount"></span>
-        </div>-->
-
         <div class="product-grid" id="foodProducts"></div>
     </section>
 </main>
@@ -217,10 +212,10 @@
 
         <form id="loginForm">
 
-            <label for="loginEmail">Email Address</label>
+           <label for="loginUsername">Username</label>
             <input
-                type="email"
-                id="loginEmail"
+                type="text"
+                id="loginUsername"
                 placeholder="Enter your email"
                 required
             >
@@ -267,43 +262,6 @@
     </div>
 
 </main>
-
-<!--<main id="loginPage" class="hidden">
-
-    <div class="modal form-box">
-        <h2>Welcome Back!</h2>
-        <p class="muted">Login to your DaliCart account.</p>
-
-        <form id="loginForm">
-            <label for="loginEmail">Email Address</label>
-            <input type="email" id="loginEmail"
-                   placeholder="Enter your email" required>
-
-            <label for="loginPassword">Password</label>
-            <input type="password" id="loginPassword"
-                   placeholder="Enter your password" required>
-
-              <button type="button" class="toggle-password"
-                    onclick="togglePassword('loginPassword', this)">
-                    👁
-                </button>
-            </div>
-
-            <button type="submit" class="primary-btn full-btn">
-                Login
-            </button>
-        </form>
-
-        <p>Don't have an account?
-            <a href="#" onclick="showPage('registerPage'); return false;">
-                Register here
-            </a>
-        </p>
-    </div>
-
-</main>-->
-
-<!-- REGISTER PAGE -->
 
 <!-- REGISTER PAGE -->
 <main id="registerPage" class="hidden">
@@ -353,7 +311,31 @@
                          stroke-width="2" stroke-linecap="round"
                          stroke-linejoin="round">
                         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
-                        <circle cx="12" cy="12" r="3"/>
+                       <label for="regConfirmPassword">Confirm Password</label>
+<div class="password-wrapper">
+    <input
+        type="password"
+        id="regConfirmPassword"
+        placeholder="Confirm your password"
+        required
+    >
+
+    <button
+        type="button"
+        class="toggle-password"
+        onclick="togglePassword('regConfirmPassword', this)"
+        aria-label="Show password"
+    >
+        <svg viewBox="0 0 24 24" width="20" height="20"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+</div>
+ <circle cx="12" cy="12" r="3"/>
                     </svg>
                 </button>
             </div>
@@ -374,46 +356,6 @@
     </div>
 
 </main>
-
-<!--<main id="registerPage" class="hidden">
-
-    <div class="modal form-box">
-        <h2>Create an Account</h2>
-        <p class="muted">Join DaliCart today!</p>
-
-        <form id="registerForm">
-            <label for="regName">Full Name</label>
-            <input type="text" id="regName"
-                   placeholder="Enter your full name" required>
-
-            <label for="regEmail">Email Address</label>
-            <input type="email" id="regEmail"
-                   placeholder="Enter your email" required>
-
-            <label for="regPassword">Password</label>
-            <input type="password" id="regPassword"
-                   placeholder="At least 6 characters"
-                   minlength="6" required>
-            
-            <button type="button" class="toggle-password"
-               onclick="togglePassword('regPassword', this)">
-               👁
-            </button>
-            </div>
-
-            <button type="submit" class="primary-btn full-btn">
-                Create Account
-            </button>
-        </form>
-
-        <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage'); return false;">
-                Login here
-            </a>
-        </p>
-    </div>
-
-</main>-->
 
 <!-- MY ACCOUNT PAGE -->
 <main id="accountPage" class="hidden">
