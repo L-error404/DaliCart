@@ -326,41 +326,6 @@ function createProductCard(product) {
     `;
 }
 
-/*function createProductCard(product) {
-    return `
-        <article class="product-card">
-            <img
-                src="${product.image}"
-                alt="${product.name}"
-                loading="lazy"
-                onerror="this.src='https://placehold.co/500x300?text=GoDash+Product'"
-            >
-
-            <div class="product-info">
-                <h3>${product.name}</h3>
-
-                <p class="restaurant">
-                    ${product.restaurant}
-                </p>
-
-                <p class="category">
-                    ${product.category}
-                    ${product.unit ? " • " + product.unit : ""}
-                </p>
-
-                <div class="product-bottom">
-                    <span class="price">${money(product.price)}</span>
-
-                    <button class="add-btn"
-                        onclick="addToCart(${product.id})">
-                        + Add
-                    </button>
-                </div>
-            </div>
-        </article>
-    `;
-}*/
-
 function renderProducts(elementId, items) {
     const container = document.getElementById(elementId);
 
@@ -466,47 +431,6 @@ function displayGrocery() {
     document.getElementById("groceryResultCount").textContent =
         filtered.length + " products found";
 }
-
-/*function displayFood() {
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase();
-
-    const filtered = products.filter(product =>
-        product.type === "food" &&
-        (activeFoodCategory === "All" ||
-         product.category === activeFoodCategory) &&
-        (
-            product.name.toLowerCase().includes(search) ||
-            product.restaurant.toLowerCase().includes(search) ||
-            product.category.toLowerCase().includes(search)
-        )
-    );
-
-    renderProducts("foodProducts", filtered);
-
-    document.getElementById("foodResultCount").textContent =
-        filtered.length + " products found";
-}
-
-function displayGrocery() {
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase();
-
-    const filtered = products.filter(product =>
-        product.type === "grocery" &&
-        (activeGroceryCategory === "All" ||
-         product.category === activeGroceryCategory) &&
-        (
-            product.name.toLowerCase().includes(search) ||
-            product.category.toLowerCase().includes(search)
-        )
-    );
-
-    renderProducts("groceryProducts", filtered);
-
-    document.getElementById("groceryResultCount").textContent =
-        filtered.length + " products found";
-}*/
 
 // CATEGORY FILTER
 
@@ -624,41 +548,6 @@ function showPage(page) {
 
     window.scrollTo(0, 0);
 }
-/*function showPage(page) {
-    currentPage = page;
-
-    document.getElementById("homePage").classList.add("hidden");
-    document.getElementById("foodPage").classList.add("hidden");
-    document.getElementById("groceryPage").classList.add("hidden");
-    document.getElementById("ordersPage").classList.add("hidden");
-    document.getElementById("confirmationPage").classList.add("hidden");
-
-    if (page === "home") {
-        document.getElementById("homePage").classList.remove("hidden");
-        displayHome();
-    }
-
-    if (page === "food") {
-        document.getElementById("foodPage").classList.remove("hidden");
-        displayFood();
-    }
-
-    if (page === "grocery") {
-        document.getElementById("groceryPage").classList.remove("hidden");
-        displayGrocery();
-    }
-
-    if (page === "orders") {
-        document.getElementById("ordersPage").classList.remove("hidden");
-        displayOrders();
-    }
-    if (page === "confirmation") {
-    document.getElementById("confirmationPage")
-        .classList.remove("hidden");
-}
-
-    window.scrollTo(0, 0);
-}*/
 
 // ADD TO CART
 
@@ -710,34 +599,6 @@ function addToCart(id) {
 
     alert(product.name + " added to your cart!");
 }
-
-/*function addToCart(id) {
-    const product = products.find(p => p.id === id);
-
-    if (!product) return;
-
-    const existing = cart.find(item => item.id === id);
-
-    // Keep food and grocery in separate orders.
-    if (cart.length > 0 && cart[0].type !== product.type) {
-        alert("Please finish or clear your current cart before ordering from another category.");
-        return;
-    }
-
-    if (existing) {
-        existing.quantity++;
-    } else {
-        cart.push({
-            ...product,
-            quantity: 1
-        });
-    }
-
-    saveData();
-    updateCart();
-
-    alert(product.name + " added to your cart!");
-}*/
 
 // CART TOTALS
 
@@ -818,21 +679,6 @@ function changeQuantity(id, amount) {
     saveData();
     updateCart();
 }
-
-/*function changeQuantity(id, amount) {
-    const item = cart.find(p => p.id === id);
-
-    if (!item) return;
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-        cart = cart.filter(p => p.id !== id);
-    }
-
-    saveData();
-    updateCart();
-}*/
 
 // OPEN AND CLOSE CART
 
@@ -992,77 +838,6 @@ saveData();
 
 });
 
-
-/*document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        closeCheckout();
-        return;
-    }
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const address = document.getElementById("customerAddress").value.trim();
-    const payment = document.getElementById("paymentMethod").value;
-
-    if (!name || !phone || !address) {
-        alert("Please complete all delivery information.");
-        return;
-    }
-
-    const subtotal = getSubtotal();
-    const delivery = getDeliveryFee();
-    const total = subtotal + delivery;
-
-    const order = {
-        reference: "GD" + Date.now().toString().slice(-8),
-        name: name,
-        phone: phone,
-        address: address,
-        payment: payment,
-        items: cart.map(item => ({
-            name: item.name,
-            quantity: item.quantity,
-            price: item.price
-        })),
-        subtotal: subtotal,
-        delivery: delivery,
-        total: total,
-        date: new Date().toLocaleString(),
-        status: "Order Placed"
-    };
-
-    orders.unshift(order);
-
-    // Show confirmation
-    document.getElementById("confirmationDetails").innerHTML = `
-        <p><strong>Order Number:</strong> ${order.reference}</p>
-        <p><strong>Name:</strong> ${order.name}</p>
-        <p><strong>Phone:</strong> ${order.phone}</p>
-        <p><strong>Address:</strong> ${order.address}</p>
-        <p><strong>Payment:</strong> ${order.payment}</p>
-        <p><strong>Total:</strong> ${money(order.total)}</p>
-    `;
-
-    cart = [];
-
-    saveData();
-    updateCart();
-    closeCheckout();
-
-    document.getElementById("checkoutForm").reset();
-
-    showPage("confirmation");
-
-    document.getElementById("confirmationPage")
-        .classList.remove("hidden");
-
-    // Keep the confirmation page visible.
-    currentPage = "confirmation";
-});*/
-
 // ORDER HISTORY
 
 function displayOrders() {
@@ -1113,6 +888,12 @@ function registerUser(event) {
     const name = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const password = document.getElementById("regPassword").value;
+    const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+if (password !== confirmPassword) {
+    alert("Passwords do not match!");
+    return;
+}
 
     if (name.length < 2) {
         alert("Please enter your full name.");
@@ -1206,18 +987,6 @@ function togglePassword(inputId, button) {
         `;
     }
 }
-
-/*function togglePassword(inputId, button) {
-    const passwordInput = document.getElementById(inputId);
-
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        button.textContent = "🙈";
-    } else {
-        passwordInput.type = "password";
-        button.textContent = "👁";
-    }
-}*/
 
 // UPDATE ACCOUNT BUTTON
 function updateAccountButton() {
