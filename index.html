@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  DaliCart </title>
+    <link rel="icon" type="image/png" href="DaliCartLogo.png">
+     <link rel="stylesheet" href="Grabdash.css">
+     <script src="Grabdash.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">
+         <img src="DaliCartLogo.png" alt="DaliCart Logo">
+         <span>DaliCart</span>
+    </a>
+
+    <input type="search" id="searchInput"
+        placeholder="Search food, grocery, or products...">
+
+    <div class="nav-actions">
+        <button onclick="showPage('login')" id="accountBtn">Login</button>
+        <button onclick="showPage('home')"> 🏠 Home</button>
+        <button onclick="showPage('orders')"> 📋My Orders</button>
+        <button onclick="openCart()">🛒 Cart
+            (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</header>
+
+<main id="homePage">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">YOUR EVERYDAY DELIVERY APP</p>
+            <h1>Good food. Fresh groceries.<br>Delivered to you.</h1>
+            <p>Order your favorites and shop your daily essentials.</p>
+            <button class="primary-btn" onclick="showPage('food')">
+                Order Now
+            </button>
+        </div>
+        <div class="hero-icon"></div>
+    </section>
+
+    <section class="services">
+        <h2>What would you like today?</h2>
+
+        <div class="service-grid">
+            <div class="service-card food-service" onclick="showPage('food')">
+                <div class="service-icon">🍔</div>
+                <h3>Food Delivery</h3>
+                <p>Discover more and delicious meals.</p>
+                <span>Explore Food →</span>
+            </div>
+
+            <div class="service-card grocery-service" onclick="showPage('grocery')">
+                <div class="service-icon">🛒</div>
+                <h3>Online Grocery</h3>
+                <p>Shop fresh products and daily essentials.</p>
+                <span>Shop Groceries →</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Popular Food</h2>
+                <p>Meals you might love</p>
+            </div>
+            <button class="text-btn" onclick="showPage('food')">See all →</button>
+        </div>
+        <div class="product-grid" id="homeFood"></div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Fresh Grocery Picks</h2>
+                <p>Everyday essentials</p>
+            </div>
+            <button class="text-btn" onclick="showPage('grocery')">See all →</button>
+        </div>
+        <div class="product-grid" id="homeGrocery"></div>
+    </section>
+
+</main>
+
+<!-- FOOD PAGE -->
+<main id="foodPage" class="hidden">
+    <section class="page-banner food-banner">
+        <h1>🍔 Food Delivery</h1>
+        <p>Discover delicious food from our DaliCart</p>
+    </section>
+
+    <section class="section">
+        <h2>Food Categories</h2>
+        <div class="category-list" id="foodCategories">
+            <button class="active" onclick="setCategory('food','All')">All</button>
+            <button onclick="setCategory('food','Burger')">🍔 Burger</button>
+            <button onclick="setCategory('food','Pizza')">🍕 Pizza</button>
+            <button onclick="setCategory('food','Chicken')">🍗 Chicken</button>
+            <button onclick="setCategory('food','Rice Meals')">🍚 Rice Meals</button>
+            <button onclick="setCategory('food','Drinks')">🥤 Drinks</button>
+            <button onclick="setCategory('food','Dessert')">🍰 Dessert</button>
+            <button onclick="setCategory('food','Dessert')">☕ coffee</button>
+        </div>
+
+<div class="section-heading">
+    <h2>Available Food</h2>
+    <span id="foodResultCount"></span>
+</div>
+
+<div class="product-filters">
+    <label>
+        Sort by:
+        <select id="foodSort" onchange="displayFood()">
+            <option value="default">Default</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="newest">Newest</option>
+        </select>
+    </label>
+
+    <label>
+        Stock:
+        <select id="foodStockFilter" onchange="displayFood()">
+            <option value="all">All Stock</option>
+            <option value="in">In Stock</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+        </select>
+    </label>
+</div>
+
+        <!--<div class="section-heading">
+            <h2>Available Food</h2>
+            <span id="foodResultCount"></span>
+        </div>-->
+
+        <div class="product-grid" id="foodProducts"></div>
+    </section>
+</main>
+
+<!-- GROCERY PAGE -->
+<main id="groceryPage" class="hidden">
+    <section class="page-banner grocery-banner">
+        <h1>🛒 Online Grocery</h1>
+        <p>Fresh products and essentials delivered to your door.</p>
+    </section>
+
+    <section class="section">
+        <h2>Grocery Categories</h2>
+        <div class="category-list" id="groceryCategories">
+            <button class="active" onclick="setCategory('grocery','All')">All</button>
+            <button onclick="setCategory('grocery','Fruits')">🍎 Fruits</button>
+            <button onclick="setCategory('grocery','Vegetables')">🥬 Vegetables</button>
+            <button onclick="setCategory('grocery','Meat')">🥩 Meat</button>
+            <button onclick="setCategory('grocery','Drinks')">🥛 Drinks</button>
+            <button onclick="setCategory('grocery','Snacks')">🍪 Snacks</button>
+            <button onclick="setCategory('grocery','Household')">🧼 Household</button>
+            <button onclick="setCategory('grocery','Household')">🧻 Tissue</button>
+            <button onclick="setCategory('grocery','Household')">🧂 Salt</button>
+        </div>
+
+<div class="section-heading">
+    <h2>Grocery Products</h2>
+    <span id="groceryResultCount"></span>
+</div>
+
+<!-- GROCERY SORTING AND STOCK FILTERS -->
+<div class="product-filters">
+
+    <label>
+        Sort by:
+        <select id="grocerySort" onchange="displayGrocery()">
+            <option value="default">Default</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="newest">Newest</option>
+        </select>
+    </label>
+
+    <label>
+        Stock:
+        <select id="groceryStockFilter" onchange="displayGrocery()">
+            <option value="all">All Stock</option>
+            <option value="in">In Stock</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+        </select>
+    </label>
+
+</div>
+
+<!-- GROCERY PRODUCTS -->
+<div class="product-grid" id="groceryProducts"></div>
+
+        <!--<div class="section-heading">
+            <h2>Grocery Products</h2>
+            <span id="groceryResultCount"></span>
+        </div>
+        <div class="product-grid" id="groceryProducts"></div>-->
+    </section>
+</main>
+
+<!-- LOGIN PAGE -->
+
+<!-- LOGIN PAGE -->
+<main id="loginPage" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Welcome Back!</h2>
+        <p class="muted">Login to your DaliCart account.</p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('loginPassword', this)"
+                    aria-label="Show password"
+                >
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="#" onclick="showPage('register'); return false;">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+</main>
+
+<!--<main id="loginPage" class="hidden">
+
+    <div class="modal form-box">
+        <h2>Welcome Back!</h2>
+        <p class="muted">Login to your DaliCart account.</p>
+
+        <form id="loginForm">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
+
+              <button type="button" class="toggle-password"
+                    onclick="togglePassword('loginPassword', this)">
+                    👁
+                </button>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Login
+            </button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="#" onclick="showPage('registerPage'); return false;">
+                Register here
+            </a>
+        </p>
+    </div>
+
+</main>-->
+
+<!-- REGISTER PAGE -->
+
+<!-- REGISTER PAGE -->
+<main id="registerPage" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Create an Account</h2>
+        <p class="muted">Join DaliCart today!</p>
+
+        <form id="registerForm">
+
+            <label for="regName">Full Name</label>
+            <input
+                type="text"
+                id="regName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="regEmail">Email Address</label>
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="regPassword">Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="At least 6 characters"
+                    minlength="6"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('regPassword', this)"
+                    aria-label="Show password"
+                >
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="#" onclick="showPage('login'); return false;">
+                Login here
+            </a>
+        </p>
+
+    </div>
+
+</main>
+
+<!--<main id="registerPage" class="hidden">
+
+    <div class="modal form-box">
+        <h2>Create an Account</h2>
+        <p class="muted">Join DaliCart today!</p>
+
+        <form id="registerForm">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName"
+                   placeholder="Enter your full name" required>
+
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword"
+                   placeholder="At least 6 characters"
+                   minlength="6" required>
+            
+            <button type="button" class="toggle-password"
+               onclick="togglePassword('regPassword', this)">
+               👁
+            </button>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Create Account
+            </button>
+        </form>
+
+        <p>Already have an account?
+            <a href="#" onclick="showPage('loginPage'); return false;">
+                Login here
+            </a>
+        </p>
+    </div>
+
+</main>-->
+
+<!-- MY ACCOUNT PAGE -->
+<main id="accountPage" class="hidden">
+
+    <section class="section">
+        <div class="confirmation-card">
+            <h2>👤 My Account</h2>
+
+            <p>Full Name: <strong id="accountName"></strong></p>
+            <p>Email: <strong id="accountEmail"></strong></p>
+
+            <button class="primary-btn"
+                    onclick="showPage('orders')">
+                View My Orders
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="logoutUser()">
+                Logout
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<!-- CART -->
+<div class="overlay hidden" id="cartOverlay" onclick="closeCartOutside(event)">
+    <div class="modal cart-modal">
+        <button class="close-btn" onclick="closeCart()">✕</button>
+        <h2>🛒 Shopping Cart</h2>
+        <div id="cartItems"></div>
+
+        <div class="cart-summary">
+            <p>Subtotal <strong id="cartSubtotal">₱0.00</strong></p>
+            <p>Delivery Fee <strong id="cartDelivery">₱0.00</strong></p>
+            <h3>Total <strong id="cartTotal">₱0.00</strong></h3>
+        </div>
+
+        <button class="primary-btn full-btn" onclick="goToCheckout()">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+<!-- CHECKOUT -->
+
+<!-- CHECKOUT OVERLAY -->
+<div class="overlay hidden" id="checkoutOverlay">
+    <div class="modal checkout-modal">
+
+        <button class="close-btn" type="button"
+            onclick="closeCheckout()">✕</button>
+
+        <h2>Checkout</h2>
+        <p class="muted">Please enter your delivery information.</p>
+
+        <form id="checkoutForm">
+
+            <label for="fullName">Full Name</label>
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Enter your full name"
+                required
+                minlength="2"
+                maxlength="60"
+                pattern="[A-Za-zÀ-ÿ]+([ '-][A-Za-zÀ-ÿ]+)*(\s+[A-Za-zÀ-ÿ]+([ '-][A-Za-zÀ-ÿ]+)*)+"
+                title="Please enter your first and last name."
+            >
+
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="09XXXXXXXXX"
+                required
+                maxlength="11"
+                pattern="09[0-9]{9}"
+                title="Enter a valid 11-digit Philippine mobile number."
+            >
+
+            <label for="customerAddress">Delivery Address</label>
+            <textarea
+                id="customerAddress"
+                placeholder="House/Unit No., Street, Barangay, City, Province"
+                required
+                minlength="10"
+                maxlength="250"
+            ></textarea>
+
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod" required>
+                <option value="" disabled selected>
+                    Select payment method
+                </option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="GCash">GCash</option>
+                <option value="Maya">Maya</option>
+                <option value="PitakaBai">PitakaBai</option>
+            </select>
+
+            <div class="checkout-total">
+                <span>Order Total</span>
+                <strong id="checkoutTotal">₱0.00</strong>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Place Order
+            </button>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ORDER CONFIRMATION -->
+<main id="confirmationPage" class="hidden">
+
+    <section class="confirmation-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with our grocery store!</p>
+
+        <div id="confirmationDetails"></div>
+
+        <button class="primary-btn" onclick="showPage('home')">
+            Continue Shopping
+        </button>
+
+        <button class="secondary-btn" onclick="showPage('orders')">
+            View My Orders
+        </button>
+
+    </section>
+
+</main>
+
+<!--<div class="overlay hidden" id="checkoutOverlay">
+    <div class="modal checkout-modal">
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+        <h2>Checkout</h2>
+        <p class="muted">Please enter your delivery information.</p>
+
+        <form id="checkoutForm">
+            <label for = "fullName">Full Name</label>
+            <br><br>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+            <label for = "phone">Phone Number</label>
+            <br><br>
+            <input type="text" id="phone" placeholder="Enter phone number" required>
+
+            <label> Delivery Address  </label>
+            <br><br>
+            <textarea id="customerAddress" required></textarea>
+
+            <label> Payment Method </label>
+            <select id="paymentMethod" required>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="GCash ">GCash </option>
+                <option value="Maya ">Maya </option>
+                <option value="PitakaBai ">PitakaBai </option>
+            </select>
+
+            <div class="checkout-total">
+                <span> Order Total </span>
+                <strong id="checkoutTotal">₱0.00</strong>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Place Order
+            </button>
+        </form>
+    </div>
+</div>
+       
+<!-- ORDER CONFIRMATION -->
+<!--<main id="confirmationPage" class="hidden">
+    <section class="confirmation-card">
+        <div class="success-icon">✓</div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for choosing .</p>
+        <div id="confirmationDetails"></div>
+        <button class="primary-btn" onclick="showPage('home')">
+            Continue Shopping
+        </button>
+        <button class="secondary-btn" onclick="showPage('orders')">
+            View My Orders
+        </button>
+    </section>
+</main>-->
+
+<!-- ORDER HISTORY -->
+<main id="ordersPage" class="hidden">
+    <section class="section">
+        <h1>My Orders</h1>
+        <p class="muted">Your previous DaliCart orders.</p>
+        <div id="orderHistory"></div>
+    </section>
+</main>
+
+<footer>
+    <h2> ⚡ DaliCart</h2>
+    <p>Food and groceries, delivered with convenience.</p>
+    <p>© 2026 DaliCart. Palit namo.</p>
+</footer>
+
+</body>
+</html>
